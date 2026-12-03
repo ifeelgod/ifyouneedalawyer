@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import LawFirmCard from "@/components/LawFirmCard";
 import AssociatedProCard from "@/components/AssociatedProCard";
+import PremiumAdBanner from "@/components/ads/PremiumAdBanner";
+import GoogleAdSlot from "@/components/ads/GoogleAdSlot";
 import Link from "next/link";
 import { Scale, Users, ShieldAlert, Sparkles, MapPin, Building, ArrowLeft, HelpCircle } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
@@ -335,14 +337,26 @@ export default async function CategoryDirectoryPage({ params, searchParams }: Pa
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         {/* Law Firms List */}
         <div className="lg:col-span-2 space-y-6">
+          {/* Dedicated Space 1: Premium City Sponsor Spotlight */}
+          <PremiumAdBanner
+            placement="directory"
+            cityName={city.name}
+            practiceAreaName={practiceArea.name}
+            featuredFirm={firms.find((f) => f.tier === "FEATURED_SPONSOR") || null}
+          />
+
           {firms.length > 0 ? (
-            firms.map((firm) => (
-              <LawFirmCard
-                key={firm.id}
-                firm={firm}
-                practiceAreaSlug={paSlug}
-                citySlug={citySlug}
-              />
+            firms.map((firm, idx) => (
+              <div key={firm.id} className="space-y-6">
+                <LawFirmCard
+                  firm={firm}
+                  practiceAreaSlug={paSlug}
+                  citySlug={citySlug}
+                />
+                {idx === 1 && (
+                  <GoogleAdSlot format="infeed" slotId={`directory-infeed-${paSlug}`} />
+                )}
+              </div>
             ))
           ) : (
             <div className="text-center py-12 px-6 rounded-2xl border border-slate-800 bg-slate-900/40">
@@ -372,16 +386,19 @@ export default async function CategoryDirectoryPage({ params, searchParams }: Pa
               We cap each city & category to a maximum of 3 Featured Boutique Sponsors. Claim your profile or apply for a featured sponsorship slot before your category is full.
             </p>
             <Link
-              href="/admin/outreach"
+              href="/advertise"
               className="inline-block px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md shadow-amber-500/10"
             >
-              Check Availability & Claim Your Profile
+              Reserve Your Featured Slot &rarr;
             </Link>
           </div>
         </div>
 
         {/* Contextual Associated Professionals Sidebar */}
         <div className="space-y-6">
+          {/* Dedicated Space 2: Google Display Ad (Sidebar Rectangle) */}
+          <GoogleAdSlot format="rectangle" slotId={`directory-sidebar-${paSlug}`} />
+
           <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-6 space-y-4 shadow-xl">
             <div>
               <div className="flex items-center gap-1.5 text-xs font-bold text-amber-400 uppercase tracking-wider">
@@ -411,10 +428,10 @@ export default async function CategoryDirectoryPage({ params, searchParams }: Pa
                 Are you a local doctor, bail bondsman, mediator, or probate professional?
               </span>
               <Link
-                href="/admin/outreach"
+                href="/advertise#inquire"
                 className="text-xs text-amber-400 hover:text-amber-300 font-semibold underline"
               >
-                Inquire About Tarrant County Category Sponsorship
+                Advertise Your Tarrant County Business &rarr;
               </Link>
             </div>
           </div>

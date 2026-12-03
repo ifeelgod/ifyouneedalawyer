@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import LawFirmCard from "@/components/LawFirmCard";
+import GoogleAdSlot from "@/components/ads/GoogleAdSlot";
 import { getGoogleMapsPlaceUrl } from "@/lib/google-places";
 
 interface PageProps {
@@ -189,6 +190,8 @@ export default async function FirmProfilePage({ params }: PageProps) {
           {firm.name} is an independent {firm.attorneyCount}-attorney Texas law practice serving {firm.city.name} and {firm.county.name}. All consultations are handled directly by licensed counsel without third-party call center screening.
         </p>
       </div>
+
+      <GoogleAdSlot format="leaderboard" slotId={`firm-profile-${firm.slug}`} />
     </div>
   );
 }

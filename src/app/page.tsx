@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import LegalTriageTool from "@/components/LegalTriageTool";
 import DirectorySearch from "@/components/DirectorySearch";
+import PremiumAdBanner from "@/components/ads/PremiumAdBanner";
+import GoogleAdSlot from "@/components/ads/GoogleAdSlot";
 import {
   Scale,
   ShieldCheck,
@@ -16,7 +18,8 @@ import {
   Key,
   HeartHandshake,
   Home,
-  AlertTriangle
+  AlertTriangle,
+  HelpCircle,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -137,6 +140,42 @@ export default async function HomePage() {
     email: "support@ifyouneedalawyer.com",
   };
 
+  const homeFaqs = [
+    {
+      question: "How much does a Fort Worth family law or divorce attorney cost?",
+      answer:
+        "For vetted solo practitioners (1 lawyer) in Fort Worth and Tarrant County, uncontested or agreed divorce fees typically range from $1,500 to $3,500, while contested custody or boutique (2–5 lawyer) retainers generally start between $3,500 and $7,500 depending on complexity.",
+    },
+    {
+      question: "Why hire a 1 to 5 attorney firm in Tarrant County instead of a billboard firm?",
+      answer:
+        "Large TV billboard settlement mills routinely route clients through call centers and assign files to junior associates. On IfYouNeedALawyer.com, every listed firm is strictly capped at 1 to 5 attorneys so you work directly with the managing trial lawyer who knows Tarrant County courts.",
+    },
+    {
+      question: "How do I find a DWI or criminal defense lawyer near the Tarrant County jail?",
+      answer:
+        "Browse our Criminal Defense & DWI directory for Fort Worth, Arlington, Hurst, or Bedford, or use our Lon Evans Corrections Center survival guide to connect directly with local 1–5 attorney defense counsel and 24/7 Tarrant County bail bondsmen.",
+    },
+    {
+      question: "Are the probate and personal injury lawyers listed Texas Bar verified?",
+      answer:
+        "Yes. Every Fort Worth probate lawyer, estate planning attorney, and personal injury trial lawyer listed is cross-checked against public State Bar of Texas records and verified to operate an independent 1–5 attorney practice.",
+    },
+  ];
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: homeFaqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
     <div className="space-y-24 pb-20">
       {/* Structured Data / JSON-LD */}
@@ -147,6 +186,10 @@ export default async function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       {/* 1. DUAL-ENTRY HERO SECTION */}
       <section className="relative overflow-hidden pt-12 sm:pt-20">
@@ -235,6 +278,12 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* DEDICATED SPACE: PREMIUM SPOTLIGHT & GOOGLE DISPLAY AD */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <PremiumAdBanner placement="homepage" />
+        <GoogleAdSlot format="leaderboard" slotId="homepage-top-leaderboard" />
       </section>
 
       {/* 2. WHY 1-5 LAWYER FIRMS BEAT BILLBOARD FIRMS */}
@@ -432,6 +481,34 @@ export default async function HomePage() {
                 <ArrowRight className="w-3 h-3" />
               </div>
             </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* 6. AISEO DIRECT ANSWERS & TARRANT COUNTY LEGAL FAQ */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="max-w-3xl">
+          <span className="text-xs font-bold text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
+            <HelpCircle className="w-3.5 h-3.5" />
+            <span>Tarrant County Legal Consumer Guide</span>
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1">
+            Direct Answers: Hiring a Fort Worth & Tarrant County Attorney
+          </h2>
+          <p className="text-slate-400 text-sm mt-2">
+            Clear benchmarks for Fort Worth family law attorneys, Tarrant County divorce lawyers, DWI defense, personal injury, and probate representation.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {homeFaqs.map((faq, idx) => (
+            <div
+              key={idx}
+              className="p-6 rounded-2xl border border-slate-800 bg-slate-900/40 space-y-2"
+            >
+              <h3 className="text-base font-bold text-amber-400">{faq.question}</h3>
+              <p className="text-sm text-slate-300 leading-relaxed">{faq.answer}</p>
+            </div>
           ))}
         </div>
       </section>
